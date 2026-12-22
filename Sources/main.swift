@@ -1,9 +1,17 @@
 import AppKit
 import Carbon.HIToolbox
+import ServiceManagement
 
 if CommandLine.arguments.contains("--restore") {
     // Puts ⌘Tab back if Quitch was ever force-killed.
     SystemShortcuts.giveBack()
+    exit(0)
+}
+
+if CommandLine.arguments.contains("--open-at-login") {
+    // Same as "Open at login" in the bar, for scripts.
+    do { try SMAppService.mainApp.register() } catch { print("Could not turn on open at login: \(error.localizedDescription)") }
+    print(SMAppService.mainApp.status == .enabled ? "Quitch opens at login." : "Not on yet. Check System Settings > General > Login Items.")
     exit(0)
 }
 
