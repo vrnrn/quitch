@@ -1,25 +1,26 @@
 <p align="center">
-  <img src="docs/icon.png" width="128" alt="Quitch icon: two windows under a black notch">
+  <img src="docs/icon.png" width="128" alt="Quitch icon: a black Q around one of two white windows, on yellow">
 </p>
 
-<h1 align="center">Two keys. Every app.</h1>
+<h1 align="center">Quitch</h1>
 
 <p align="center">
-  <strong>Quitch</strong> is a tiny app switcher for Mac.<br>
-  ⌘Space finds an app. ⌘Tab shows every window, live, and never asks to record your screen.
+  Find any app. See every window.<br>
+  A free app switcher for Mac that never asks to record your screen.
 </p>
 
-<p align="center"><a href="https://quitch.vrnrn.com"><strong>quitch.vrnrn.com</strong></a></p>
+<p align="center">
+  <a href="https://github.com/vrnrn/quitch/releases/latest/download/Quitch.dmg"><strong>Download for Mac</strong></a>
+  &nbsp;&nbsp; <a href="https://quitch.vrnrn.com">Try it on the website</a>
+</p>
 
-```bash
-git clone https://github.com/vrnrn/quitch && cd quitch && ./build.sh install
-```
+## Install
 
-It builds on your Mac in a few seconds with Apple's own compiler: no packages, no libraries. You need macOS 27, Apple
-silicon and the Command Line Tools (`xcode-select --install`).
+1. Open the download and drag Quitch to Applications.
+2. Open Quitch. It isn't notarized by Apple, so macOS stops it the first time. Choose Done.
+3. Go to System Settings > Privacy & Security, scroll down and choose Open Anyway.
 
-There is also a [ready-made download](https://github.com/vrnrn/quitch/releases/latest). It isn't notarized by Apple, so
-macOS blocks it the first time until you allow it in System Settings > Privacy & Security. Building it yourself avoids that.
+You need macOS 27 and Apple silicon.
 
 Quitch takes over ⌘Space and ⌘Tab while it runs, and gives them back when it quits.
 
@@ -69,6 +70,11 @@ fresh ones that have no graphics memory yet.
 
 Type `quitch` in the bar, turn off opening at login if you turned it on, and choose Quit Quitch. Then delete
 `/Applications/Quitch.app`.
+
+## Build it yourself
+
+`./build.sh install` builds and installs Quitch with Apple's own compiler. No packages, no libraries, only the Command
+Line Tools (`xcode-select --install`).
 
 ## License
 

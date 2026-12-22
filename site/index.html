@@ -3,73 +3,126 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Quitch: a tiny app switcher for Mac</title>
-    <meta name="description" content="Command-Space finds an app. Command-Tab shows every window, live. No screen recording permission, 15 MB of memory, free and open source." />
-    <meta name="theme-color" content="#2f6bff" />
+    <title>Quitch: find any app, see every window</title>
+    <meta name="description" content="A free app switcher for Mac. Command-Space finds an app, Command-Tab shows every window live, and it never asks to record your screen." />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta property="og:title" content="Quitch" />
-    <meta property="og:description" content="Two keys. Every app. A tiny app switcher for Mac." />
+    <meta property="og:description" content="Find any app. See every window. A free app switcher for Mac." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://quitch.vrnrn.com/" />
     <meta property="og:image" content="https://raw.githubusercontent.com/vrnrn/quitch/main/docs/social.png" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://quitch.vrnrn.com/" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/site.css" />
     <script src="/site.js" defer></script>
   </head>
   <body>
-    <div class="notch" id="notch" role="search">
-      <button class="notch-open" id="open" type="button" aria-expanded="false" aria-controls="panel">Try it</button>
-      <div class="panel" id="panel" inert>
-        <input id="query" type="text" placeholder="Search apps" aria-label="Search the demo apps" autocomplete="off" autocapitalize="off" spellcheck="false" />
-        <ul id="results"></ul>
-      </div>
-    </div>
+    <header class="top">
+      <a class="brand" href="/"><img src="/icon.svg" width="34" height="34" alt="" />Quitch</a>
+      <a href="https://github.com/vrnrn/quitch">Source on GitHub</a>
+    </header>
 
     <main>
-      <header class="hero">
-        <h1>Two keys.<br />Every app.</h1>
-        <p>Quitch is a tiny switcher for Mac. <span class="keys"><kbd>⌘</kbd> <kbd>Space</kbd></span> finds an app. <span class="keys"><kbd>⌘</kbd> <kbd>Tab</kbd></span> shows every window, live, and never asks to record your screen.</p>
-      </header>
-
-      <section class="desk" id="desk" aria-label="Demo: pick a window"></section>
-
-      <section class="install" id="install">
-        <h2>Install</h2>
-        <div class="command">
-          <code id="command">git clone https://github.com/vrnrn/quitch &amp;&amp; cd quitch &amp;&amp; ./build.sh install</code>
-          <button id="copy" type="button">Copy</button>
+      <section class="hero">
+        <h1>Find any app.<br />See every window.</h1>
+        <div class="pitch">
+          <p>Quitch is a free app switcher for Mac. It lives behind two shortcuts and never asks to record your screen.</p>
+          <a class="download" href="https://github.com/vrnrn/quitch/releases/latest/download/Quitch.dmg">Download for Mac</a>
+          <p class="fine">macOS 27, Apple silicon. <a href="#open">Opening it the first time</a></p>
         </div>
-        <p>It builds on your Mac in a few seconds. You need macOS 27, Apple silicon and Apple’s Command Line Tools (<code>xcode-select --install</code>).</p>
       </section>
 
-      <dl class="numbers">
-        <div><dt>Memory after use</dt><dd>15 MB</dd></div>
-        <div><dt>CPU at rest</dt><dd>0%</dd></div>
-        <div><dt>Libraries</dt><dd>None</dd></div>
-        <div><dt>Permissions needed</dt><dd>None</dd></div>
+      <section class="demo" aria-label="Try Quitch">
+        <div class="screen" id="screen">
+          <div class="menubar" aria-hidden="true"><b id="front">Notes</b><span>File</span><span>Edit</span><span>View</span><time>Tue 9:41</time></div>
+
+          <div class="stage" id="stage">
+            <article class="window browser" data-app="Browser">
+              <div class="title"><i></i><span class="address">fieldnotes.example</span></div>
+              <div class="page"><div class="photo"></div><h3>Where the coast road ends</h3><p>Four days, one small car and the last ferry of the season. We packed for rain and got sun.</p><p>The map said two hours. The map had never met a herd of sheep.</p></div>
+            </article>
+            <article class="window code" data-app="Code">
+              <div class="title"><i></i>Switcher.swift</div>
+              <pre><u>/// Ends our part and lets go.</u>
+<em>private func</em> end(commit: <b>Bool</b>) {
+    <em>let</em> target = commit ? entries[selected] : <em>nil</em>
+    tearDown()
+    <em>if let</em> target { activate(target) }
+    <em>if</em> requestedPreviews { closePreviews() }
+}
+
+<u>/// Windows, front to back.</u>
+<em>private func</em> makeEntries() -&gt; [<b>Entry</b>] {
+    <em>let</em> running = index.running()
+    <em>var</em> seen = <b>Set</b>&lt;pid_t&gt;()</pre>
+            </article>
+            <article class="window calendar" data-app="Calendar">
+              <div class="title"><i></i>December</div>
+              <div class="month" id="month"></div>
+            </article>
+            <article class="window messages" data-app="Messages">
+              <div class="title"><i></i>Priya</div>
+              <div class="chat"><p>Are you still on the 6:10?</p><p class="me">Yes! Coach 4, by the window</p><p>Saving you a pastry</p><p>No promises it survives</p><p class="me">I trust you completely</p></div>
+            </article>
+            <article class="window music" data-app="Music">
+              <div class="title"><i></i></div>
+              <div class="cover"></div><h3>Low Tide</h3><p>The Harbour Lights</p><div class="track"></div>
+              <svg viewBox="0 0 120 24" aria-hidden="true"><path d="M28 5v14l-11-7zM16 5v14L5 12zM54 3h4v18h-4zM62 3h4v18h-4zM92 5v14l11-7zM104 5v14l11-7z" /></svg>
+            </article>
+            <article class="window notes" data-app="Notes">
+              <div class="title"><i></i></div>
+              <ul><li class="on"><b>Weekend trip</b>Passport, charger</li><li><b>Book list</b>The Overstory</li><li><b>Paint colours</b>Hallway, two coats</li></ul>
+              <div class="sheet"><h3>Weekend trip</h3><p>Passport</p><p>Phone charger</p><p>Good walking shoes</p><p>Something to read on the train</p><p>Return the spare key</p></div>
+            </article>
+          </div>
+
+          <div class="ring" id="ring" aria-hidden="true"><span id="name"></span></div>
+
+          <div class="notch" id="notch" inert>
+            <input id="query" type="text" placeholder="Search apps" aria-label="Search the apps on this screen" autocomplete="off" autocapitalize="off" spellcheck="false" />
+            <ul id="results"></ul>
+          </div>
+        </div>
+
+        <div class="keys">
+          <button type="button" id="space"><kbd>⌘</kbd><kbd class="wide">space</kbd><span>Find an app</span></button>
+          <button type="button" id="tab"><kbd>⌘</kbd><kbd class="tab">tab</kbd><span>See every window</span></button>
+        </div>
+        <p class="quiet" id="status" role="status"></p>
+      </section>
+
+      <section class="why">
+        <h2>Most switchers ask to record your screen to show previews. Quitch doesn’t look.</h2>
+        <p>It asks Mission Control to lay out your windows, then draws one ring on top. It knows where your windows are and nothing about what’s in them.</p>
+      </section>
+
+      <dl class="facts">
+        <div><dt>It stays out of the way</dt><dd>About 15 MB of memory after use, and no work at all until you press a key.</dd></div>
+        <div><dt>It learns one letter at a time</dt><dd>Type S and pick Spotify, and next time S finds Spotify first. Your searches aren’t saved.</dd></div>
+        <div><dt>It lives in the notch, or doesn’t</dt><dd>Press ⌘ and comma in the search bar to float it in the middle of the screen instead.</dd></div>
+        <div><dt>It keeps to itself</dt><dd>No account, no analytics and no network code. The source is public, so you can check.</dd></div>
       </dl>
 
-      <section class="notes">
+      <section class="open" id="open">
         <div>
-          <h2>Live previews, no recording</h2>
-          <p>Other switchers capture your screen to show previews, so macOS asks you to allow it. Quitch lets Mission Control draw the windows and only adds the selection on top. It knows where your windows are, never what is in them.</p>
+          <h2>Opening it the first time</h2>
+          <p>Quitch isn’t registered with Apple, so macOS stops it once and asks if you’re sure. You only do this one time.</p>
         </div>
-        <div>
-          <h2>Out of the notch, or not</h2>
-          <p>The search bar drops out of the notch. Prefer it floating? Press <span class="keys"><kbd>⌘</kbd> <kbd>,</kbd></span> and it moves to the middle of the screen. Type a letter and the app you last picked for it comes first.</p>
-        </div>
-        <div>
-          <h2>Nothing leaves your Mac</h2>
-          <p>Quitch has no network code, accounts or analytics. If it ever crashes, a small helper gives you the standard <span class="keys"><kbd>⌘</kbd> <kbd>Tab</kbd></span> back and reopens it.</p>
-        </div>
+        <ol>
+          <li>Open the download and drag Quitch to Applications.</li>
+          <li>Open Quitch. When macOS says it can’t check it, choose Done.</li>
+          <li>Go to System Settings, then Privacy &amp; Security. Scroll down and choose Open Anyway.
+            <div class="settings" aria-hidden="true"><img src="/icon.svg" width="36" height="36" alt="" /><p>“Quitch” was blocked to protect your Mac.</p><span>Open Anyway</span></div>
+          </li>
+        </ol>
       </section>
     </main>
 
     <footer>
-      <a href="https://github.com/vrnrn/quitch">Source on GitHub</a>
-      <a href="https://vrnrn.com">Made by vrnrn.com</a>
+      <a class="download" href="https://github.com/vrnrn/quitch/releases/latest/download/Quitch.dmg">Download for Mac</a>
+      <p>Free and open source. Made by <a href="https://vrnrn.com">vrnrn.com</a></p>
     </footer>
-    <p class="quiet" id="status" role="status"></p>
   </body>
 </html>

@@ -51,6 +51,12 @@ if CommandLine.arguments.contains("--open-at-login") {
         // Never leave the Mac with no ⌘Tab at all.
         commandTabWorks = forward != nil
         if !commandTabWorks { SystemShortcuts.giveBackCommandTab() }
+
+        // There is no Dock icon or window, so show something the first time.
+        if !UserDefaults.standard.bool(forKey: "opened") {
+            UserDefaults.standard.set(true, forKey: "opened")
+            bar.open()
+        }
     }
 
     @objc private func retakeShortcuts() {
