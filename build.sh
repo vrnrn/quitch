@@ -12,7 +12,8 @@ swiftc -O -wmo -swift-version 6 -target arm64-apple-macosx27.0 Sources/*.swift -
 swiftc -Osize -swift-version 6 -target arm64-apple-macosx27.0 Guard/main.swift -o "$app/Contents/MacOS/QuitchGuard"
 strip -x "$app/Contents/MacOS/Quitch" "$app/Contents/MacOS/QuitchGuard"
 # A real identity keeps an optional Accessibility grant valid across rebuilds.
-identity=$(security find-identity -v -p codesigning | awk '/[0-9]+\)/ {print $2; exit}')
+# Set QUITCH_SIGN=- to sign without one, as the release downloads are.
+identity=${QUITCH_SIGN:-$(security find-identity -v -p codesigning | awk '/[0-9]+\)/ {print $2; exit}')}
 # Hardened runtime: no other program can inject code into Quitch.
 codesign --force --options runtime --sign "${identity:--}" "$app/Contents/MacOS/QuitchGuard"
 codesign --force --options runtime --sign "${identity:--}" "$app"

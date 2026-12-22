@@ -18,6 +18,9 @@ git clone https://github.com/vrnrn/quitch && cd quitch && ./build.sh install
 It builds on your Mac in a few seconds with Apple's own compiler: no packages, no libraries. You need macOS 27, Apple
 silicon and the Command Line Tools (`xcode-select --install`).
 
+There is also a [ready-made download](https://github.com/vrnrn/quitch/releases/latest). It isn't notarized by Apple, so
+macOS blocks it the first time until you allow it in System Settings > Privacy & Security. Building it yourself avoids that.
+
 Quitch takes over ⌘Space and ⌘Tab while it runs, and gives them back when it quits.
 
 ## Use
