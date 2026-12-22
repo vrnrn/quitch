@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quitch: a tiny app switcher for Mac</title>
+    <meta name="description" content="Command-Space finds an app. Command-Tab shows every window, live. No screen recording permission, 15 MB of memory, free and open source." />
+    <meta name="theme-color" content="#2f6bff" />
+    <meta property="og:title" content="Quitch" />
+    <meta property="og:description" content="Two keys. Every app. A tiny app switcher for Mac." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://quitch.vrnrn.com/" />
+    <meta property="og:image" content="https://raw.githubusercontent.com/vrnrn/quitch/main/docs/social.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://quitch.vrnrn.com/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/site.css" />
+    <script src="/site.js" defer></script>
+  </head>
+  <body>
+    <div class="notch" id="notch" role="search">
+      <button class="notch-open" id="open" type="button" aria-expanded="false" aria-controls="panel">Try it</button>
+      <div class="panel" id="panel" inert>
+        <input id="query" type="text" placeholder="Search apps" aria-label="Search the demo apps" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <ul id="results"></ul>
+      </div>
+    </div>
+
+    <main>
+      <header class="hero">
+        <h1>Two keys.<br />Every app.</h1>
+        <p>Quitch is a tiny switcher for Mac. <span class="keys"><kbd>⌘</kbd> <kbd>Space</kbd></span> finds an app. <span class="keys"><kbd>⌘</kbd> <kbd>Tab</kbd></span> shows every window, live, and never asks to record your screen.</p>
+      </header>
+
+      <section class="desk" id="desk" aria-label="Demo: pick a window"></section>
+
+      <section class="install" id="install">
+        <h2>Install</h2>
+        <div class="command">
+          <code id="command">git clone https://github.com/vrnrn/quitch &amp;&amp; cd quitch &amp;&amp; ./build.sh install</code>
+          <button id="copy" type="button">Copy</button>
+        </div>
+        <p>It builds on your Mac in a few seconds. You need macOS 27, Apple silicon and Apple’s Command Line Tools (<code>xcode-select --install</code>).</p>
+      </section>
+
+      <dl class="numbers">
+        <div><dt>Memory after use</dt><dd>15 MB</dd></div>
+        <div><dt>CPU at rest</dt><dd>0%</dd></div>
+        <div><dt>Libraries</dt><dd>None</dd></div>
+        <div><dt>Permissions needed</dt><dd>None</dd></div>
+      </dl>
+
+      <section class="notes">
+        <div>
+          <h2>Live previews, no recording</h2>
+          <p>Other switchers capture your screen to show previews, so macOS asks you to allow it. Quitch lets Mission Control draw the windows and only adds the selection on top. It knows where your windows are, never what is in them.</p>
+        </div>
+        <div>
+          <h2>Out of the notch, or not</h2>
+          <p>The search bar drops out of the notch. Prefer it floating? Press <span class="keys"><kbd>⌘</kbd> <kbd>,</kbd></span> and it moves to the middle of the screen. Type a letter and the app you last picked for it comes first.</p>
+        </div>
+        <div>
+          <h2>Nothing leaves your Mac</h2>
+          <p>Quitch has no network code, accounts or analytics. If it ever crashes, a small helper gives you the standard <span class="keys"><kbd>⌘</kbd> <kbd>Tab</kbd></span> back and reopens it.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a href="https://github.com/vrnrn/quitch">Source on GitHub</a>
+      <a href="https://vrnrn.com">Made by vrnrn.com</a>
+    </footer>
+    <p class="quiet" id="status" role="status"></p>
+  </body>
+</html>
