@@ -135,7 +135,8 @@ h1 { font-size: clamp(38px, 6.7vw, 88px); font-weight: 720; line-height: 0.96; l
 .sheet p { padding-left: 1.6em; line-height: 1.9; background: radial-gradient(circle at 0.55em 50%, transparent 0.4em, #c2beb7 0.43em 0.52em, transparent 0.55em); }
 
 .ring { position: absolute; top: 0; left: 0; border: 0.42em solid #1473ff; border-radius: 1.5em; opacity: 0; pointer-events: none; }
-.is-landed .ring { opacity: 1; transition: opacity 0.1s, transform 0.12s ease-out, width 0.12s ease-out, height 0.12s ease-out; }
+.is-landed .ring { opacity: 1; transition: opacity 0.1s; }
+.is-landed .ring.glides { transition: transform 0.12s ease-out, width 0.12s ease-out, height 0.12s ease-out; }
 .ring span { position: absolute; bottom: 1em; left: 50%; padding: 0.25em 1em; border-radius: 2em; background: #1473ff; color: #fff; font-size: 1.35em; font-weight: 600; translate: -50%; }
 
 .notch { position: absolute; top: 0; left: 50%; width: 15em; height: 2.7em; overflow: hidden; border-radius: 0 0 1.1em 1.1em; background: #0b0b0b; color: #fff; translate: -50%; transition: width 0.24s var(--move), height 0.24s var(--move), border-radius 0.24s; }
@@ -161,8 +162,9 @@ kbd {
   border-radius: 12px;
   background: var(--key);
   box-shadow: inset 0 0 0 1px rgb(127 127 127 / 0.18), 0 5px 0 var(--key-side), 0 9px 14px rgb(0 0 0 / 0.16);
-  font: 500 15px/1 inherit;
-  font-family: inherit;
+  font: inherit;
+  font-size: 16px;
+  line-height: 1;
   transition: translate 0.08s, box-shadow 0.08s;
 }
 kbd.wide { width: 210px; }

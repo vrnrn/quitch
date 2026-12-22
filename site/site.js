@@ -50,6 +50,7 @@ function layout() {
 
 function drawRing() {
   const [x, y, w, h] = spots.get(order[picked]), gap = 0.9
+  ring.classList.toggle('glides', screen.classList.contains('is-landed'))
   ring.style.transform = `translate(${x - gap}em, ${y - gap}em)`
   ring.style.width = `${w + 2 * gap}em`
   ring.style.height = `${h + 2 * gap}em`
