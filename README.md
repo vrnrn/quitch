@@ -1,8 +1,6 @@
 <p align="center">
-  <img src="docs/icon.png" width="128" alt="Quitch icon: a black Q around one of two white windows, on yellow">
+  <img src="docs/social.png" width="720" alt="Quitch. Find any app. See every window.">
 </p>
-
-<h1 align="center">Quitch</h1>
 
 <p align="center">
   Find any app. See every window.<br>
@@ -76,6 +74,11 @@ Type `quitch` in the bar, turn off opening at login if you turned it on, and cho
 `./build.sh install` builds and installs Quitch with Apple's own compiler. No packages, no libraries, only the Command
 Line Tools (`xcode-select --install`).
 
+## Brand
+
+The logo, icons and a short guide are in [brand](brand).
+
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) for the code. The website's demo shows other companies' app names and icons, which belong to their owners. Quitch isn't
+affiliated with Apple.

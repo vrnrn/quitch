@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Quitch: find any app, see every window</title>
     <meta name="description" content="A free app switcher for Mac. Command-Space finds an app, Command-Tab shows every window live, and it never asks to record your screen." />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffc800" />
     <meta property="og:title" content="Quitch" />
     <meta property="og:description" content="Find any app. See every window. A free app switcher for Mac." />
     <meta property="og:type" content="website" />
@@ -19,72 +18,127 @@
     <script type="module" src="/site.js"></script>
   </head>
   <body>
-    <header class="top">
-      <a class="brand" href="/"><img src="/icon.svg" width="34" height="34" alt="" />Quitch</a>
-      <a href="https://github.com/vrnrn/quitch">Source on GitHub</a>
-    </header>
+    <svg class="quiet" aria-hidden="true"><defs>
+      <g id="side"><rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M7.5 4v12"/></g>
+      <g id="back"><path d="m12 4-6 6 6 6"/></g><g id="next"><path d="m8 4 6 6-6 6"/></g>
+      <g id="plus"><path d="M10 4v12M4 10h12"/></g><g id="find"><circle cx="8.5" cy="8.5" r="5"/><path d="m12.5 12.5 4 4"/></g>
+      <g id="share"><path d="M10 12V2.500M6.800 5.500 10 2.500l3.200 3M6 8.500H4.500v9h11v-9H14"/></g>
+      <g id="tabs"><rect x="3" y="6" width="11" height="11" rx="2"/><path d="M6.500 3H15a2 2 0 0 1 2 2v8.500"/></g>
+      <g id="edit"><path d="M15.500 10v6.500h-12v-12H10M8 12l.5-2.500L15.800 2.300l1.900 1.900L10.500 11.500z"/></g>
+      <g id="list"><path d="M3 5h14M3 10h14M3 15h14"/></g><g id="folder"><path d="M2.500 15.500v-11h5l1.500 2h8.500v9z"/></g>
+      <g id="video"><rect x="2" y="5.500" width="11" height="9" rx="2"/><path d="m13 9 5-3v8l-5-3"/></g>
+      <g id="play"><path fill="currentColor" d="M6 4v12l10-6z"/></g><g id="house"><path d="m3 9 7-6 7 6v8h-5v-5H8v5H3z"/></g>
+      <g id="note"><circle cx="6.500" cy="15" r="2.300"/><path d="M8.800 15V4l7-1.500v10.300"/><circle cx="13.500" cy="13" r="2.300"/></g>
+      <g id="radio"><circle cx="10" cy="10" r="2"/><path d="M5.500 14.500a6.400 6.400 0 0 1 0-9M14.500 5.500a6.400 6.400 0 0 1 0 9"/></g>
+      <g id="doc"><path d="M5 2.500h6.500l3.500 3.500v11.500H5z"/></g>
+    </defs></svg>
 
-    <main>
-      <section class="hero">
+    <header class="hero">
+      <a class="mark" href="/" aria-label="Quitch"><svg viewBox="0 0 1014.96 132" aria-hidden="true"><path d="M-6000 0 L270.96 0 L210.9 77 L278 132 L217 132 L187.11 107.5 L168 132 L-6000 132 ZM122.98 41 L83.98 91 L147.98 91 L186.98 41 ZM340.96 0 L392.96 0 L290 132 L238 132 ZM438.96 0 L490.96 0 L388 132 L336 132 ZM269.98 91 L419.98 91 L388 132 L238 132 ZM506.96 0 L558.96 0 L456 132 L404 132 ZM574.96 0 L714.96 0 L682.98 41 L542.98 41 ZM618.96 0 L670.96 0 L568 132 L516 132 ZM730.96 0 L782.96 0 L680 132 L628 132 ZM730.96 0 L854.96 0 L822.98 41 L698.98 41 ZM659.98 91 L783.98 91 L752 132 L628 132 ZM870.96 0 L922.96 0 L820 132 L768 132 ZM962.96 0 L1014.96 0 L912 132 L860 132 ZM835.47 45.5 L979.47 45.5 L947.49 86.5 L803.49 86.5 Z"/></svg></a>
+      <div class="intro">
         <h1>Find any app.<br />See every window.</h1>
         <div class="pitch">
-          <p>Quitch is a free app switcher for Mac. It lives behind two shortcuts and never asks to record your screen.</p>
+          <p>A free app switcher for Mac. It lives behind two shortcuts and never asks to record your screen.</p>
           <a class="download" href="https://github.com/vrnrn/quitch/releases/latest/download/Quitch.dmg">Download for Mac</a>
           <p class="fine">macOS 27, Apple silicon. <a href="#open">Opening it the first time</a></p>
         </div>
-      </section>
+      </div>
+    </header>
 
-      <section class="demo" aria-label="Try Quitch">
-        <div class="screen" id="screen">
-          <div class="menubar" aria-hidden="true"><b id="front">Notes</b><span>File</span><span>Edit</span><span>View</span><time>Tue 9:41</time></div>
+    <main>
+      <section class="demo" aria-label="Try Quitch on a pretend Mac">
+        <div class="mac"><div class="screen" id="screen">
+          <svg class="paper" viewBox="0 0 1512 982" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="p0" x2="0" y2="1"><stop stop-color="#0a1440"/><stop offset="1" stop-color="#1d3fb5"/></linearGradient>
+              <linearGradient id="p1" x2="1" y2="1"><stop stop-color="#4b7dff"/><stop offset="1" stop-color="#1a2f9e"/></linearGradient>
+              <linearGradient id="p2" x2="1" y2="1"><stop stop-color="#8fb8ff"/><stop offset=".5" stop-color="#3f63ea"/><stop offset="1" stop-color="#2a1f8a"/></linearGradient>
+              <linearGradient id="p3" x2="1" y2="1"><stop stop-color="#ffb48f"/><stop offset=".45" stop-color="#c85fc4"/><stop offset="1" stop-color="#3b2aa8"/></linearGradient>
+              <linearGradient id="p4" x2="1" y2="1"><stop stop-color="#1b2a86"/><stop offset="1" stop-color="#070c2c"/></linearGradient>
+            </defs>
+            <path fill="url(#p0)" d="M0 0h1512v982H0z"/>
+            <path fill="url(#p1)" d="M0 420C300 180 620 210 880 380s460 150 632-60v662H0z"/>
+            <path fill="url(#p2)" d="M0 640c260-190 520-170 800-20s520 120 712-110v472H0z"/>
+            <path fill="url(#p3)" d="M0 800c330-150 560-110 850-10s480 60 662-90v282H0z"/>
+            <path fill="url(#p4)" d="M0 900c300-90 640-60 900 0s450 20 612-50v132H0z"/>
+          </svg>
+
+          <div class="menubar" aria-hidden="true"><span class="apple" id="apple"></span><b id="front">Notes</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span>
+            <span class="status"><i class="battery"></i><svg class="wifi" viewBox="0 0 20 15"><path d="M1 5.200a13 13 0 0 1 18 0M4.200 8.600a8.400 8.400 0 0 1 11.600 0M7.400 11.800a3.900 3.900 0 0 1 5.200 0"/></svg><time>Tue Dec 22&nbsp; 9:41 AM</time></span></div>
+          <div class="space" aria-hidden="true">Desktop 1</div>
 
           <div class="stage" id="stage">
-            <article class="window browser" data-app="Browser">
-              <div class="title"><i></i><span class="address">fieldnotes.example</span></div>
-              <div class="page"><div class="photo"></div><h3>Where the coast road ends</h3><p>Four days, one small car and the last ferry of the season. We packed for rain and got sun.</p><p>The map said two hours. The map had never met a herd of sheep.</p></div>
+            <article class="window safari" data-app="Safari">
+              <div class="bar"><i class="lights"></i><span class="pill"><svg class="g " viewBox="0 0 20 20"><use href="#side"/></svg></span><span class="pill"><svg class="g " viewBox="0 0 20 20"><use href="#back"/></svg><svg class="g " viewBox="0 0 20 20"><use href="#next"/></svg></span><span class="address">quitch.vrnrn.com</span><span class="pill"><svg class="g " viewBox="0 0 20 20"><use href="#share"/></svg><svg class="g " viewBox="0 0 20 20"><use href="#plus"/></svg><svg class="g " viewBox="0 0 20 20"><use href="#tabs"/></svg></span></div>
+              <div class="mini"><svg viewBox="0 0 1014.96 132"><path d="M-6000 0 L270.96 0 L210.9 77 L278 132 L217 132 L187.11 107.5 L168 132 L-6000 132 ZM122.98 41 L83.98 91 L147.98 91 L186.98 41 ZM340.96 0 L392.96 0 L290 132 L238 132 ZM438.96 0 L490.96 0 L388 132 L336 132 ZM269.98 91 L419.98 91 L388 132 L238 132 ZM506.96 0 L558.96 0 L456 132 L404 132 ZM574.96 0 L714.96 0 L682.98 41 L542.98 41 ZM618.96 0 L670.96 0 L568 132 L516 132 ZM730.96 0 L782.96 0 L680 132 L628 132 ZM730.96 0 L854.96 0 L822.98 41 L698.98 41 ZM659.98 91 L783.98 91 L752 132 L628 132 ZM870.96 0 L922.96 0 L820 132 L768 132 ZM962.96 0 L1014.96 0 L912 132 L860 132 ZM835.47 45.5 L979.47 45.5 L947.49 86.5 L803.49 86.5 Z"/></svg><h3>Find any app.<br />See every window.</h3><span>Download for Mac</span></div>
             </article>
-            <article class="window code" data-app="Code">
-              <div class="title"><i></i>Switcher.swift</div>
+
+            <article class="window xcode" data-app="Xcode">
+              <div class="bar"><i class="lights"></i><span class="pill"><svg class="g " viewBox="0 0 20 20"><use href="#side"/></svg></span><span class="pill"><svg class="g " viewBox="0 0 20 20"><use href="#play"/></svg></span><b>Quitch</b><span class="scheme">Quitch &nbsp;›&nbsp; My Mac</span><em>Build Succeeded</em><span class="pill"><svg class="g " viewBox="0 0 20 20"><use href="#plus"/></svg></span></div>
+              <ul class="files"><li class="down">Quitch</li><li>Guard</li><li>Icon</li><li class="down">Sources</li><li class="sub">Apps</li><li class="sub">Bar</li><li class="sub">CrashGuard</li><li class="sub">main</li><li class="sub">QueryField</li><li class="sub on">Switcher</li><li class="sub">System</li><li>Info</li></ul>
               <pre><u>/// Ends our part and lets go.</u>
-<em>private func</em> end(commit: <b>Bool</b>) {
+<em>private func</em> <s>end</s>(commit: <b>Bool</b>) {
     <em>let</em> target = commit ? entries[selected] : <em>nil</em>
     tearDown()
     <em>if let</em> target { activate(target) }
     <em>if</em> requestedPreviews { closePreviews() }
 }
 
-<u>/// Windows, front to back.</u>
-<em>private func</em> makeEntries() -&gt; [<b>Entry</b>] {
+<u>/// Windows, front to back, one for each app.</u>
+<em>private func</em> <s>makeEntries</s>() -&gt; [<b>Entry</b>] {
     <em>let</em> running = index.running()
-    <em>var</em> seen = <b>Set</b>&lt;pid_t&gt;()</pre>
+    <em>var</em> seen = <b>Set</b>&lt;<b>pid_t</b>&gt;()
+    <em>return</em> windows.compactMap { window <em>in</em>
+        <em>guard</em> seen.insert(window.pid).inserted,
+              <em>let</em> app = running[window.pid]
+        <em>else</em> { <em>return nil</em> }
+        <em>return</em> <b>Entry</b>(app: app, window: window.id)
+    }
+}</pre>
             </article>
+
             <article class="window calendar" data-app="Calendar">
-              <div class="title"><i></i>December</div>
+              <div class="bar"><i class="lights"></i><span class="pill"><svg class="g " viewBox="0 0 20 20"><use href="#side"/></svg><svg class="g " viewBox="0 0 20 20"><use href="#plus"/></svg></span><span class="segments"><i>Day</i><i>Week</i><i class="on">Month</i><i>Year</i></span><span class="pill end"><svg class="g " viewBox="0 0 20 20"><use href="#find"/></svg></span></div>
+              <div class="head"><h3><b>December</b> 2026</h3><span class="pill"><svg class="g " viewBox="0 0 20 20"><use href="#back"/></svg><small>Today</small><svg class="g " viewBox="0 0 20 20"><use href="#next"/></svg></span></div>
+              <div class="days"><i>Sun</i><i>Mon</i><i>Tue</i><i>Wed</i><i>Thu</i><i>Fri</i><i>Sat</i></div>
               <div class="month" id="month"></div>
             </article>
+
             <article class="window messages" data-app="Messages">
-              <div class="title"><i></i>Priya</div>
-              <div class="chat"><p>Are you still on the 6:10?</p><p class="me">Yes! Coach 4, by the window</p><p>Saving you a pastry</p><p>No promises it survives</p><p class="me">I trust you completely</p></div>
+              <div class="side"><i class="lights"></i><div class="search"><svg class="g " viewBox="0 0 20 20"><use href="#find"/></svg>Search</div>
+                <div class="chatrow on"><i class="who a">M</i><b>Maya</b><time>9:38 AM</time><p>I trust you completely</p></div>
+                <div class="chatrow"><i class="who b">BC</i><b>Book Club</b><time>8:12 AM</time><p>Theo: Chapter six is a lot</p></div>
+                <div class="chatrow"><i class="who c">J</i><b>Jonas</b><time>Yesterday</time><p>The plants are fine, promise</p></div>
+                <div class="chatrow"><i class="who d">P</i><b>Pottery</b><time>Sunday</time><p>Kiln opens at noon</p></div>
+                <div class="chatrow"><i class="who e">I</i><b>Ines</b><time>Saturday</time><p>Found your umbrella</p></div>
+              </div>
+              <div class="chat"><div class="to"><i class="who a">M</i><span>Maya ›</span></div><time>Today 9:32 AM</time><p>Are you still on the 6:10?</p><p class="me">Yes! Coach 4, by the window</p><p>Saving you a pastry</p><p class="last">No promises it survives</p><p class="me last">I trust you completely</p><small>Delivered</small><div class="field"><span><svg class="g " viewBox="0 0 20 20"><use href="#plus"/></svg></span><i>iMessage</i></div></div>
             </article>
+
             <article class="window music" data-app="Music">
-              <div class="title"><i></i></div>
-              <div class="cover"></div><h3>Low Tide</h3><p>The Harbour Lights</p><div class="track"></div>
-              <svg viewBox="0 0 120 24" aria-hidden="true"><path d="M28 5v14l-11-7zM16 5v14L5 12zM54 3h4v18h-4zM62 3h4v18h-4zM92 5v14l11-7zM104 5v14l11-7z" /></svg>
+              <div class="side"><i class="lights"></i><div class="search"><svg class="g " viewBox="0 0 20 20"><use href="#find"/></svg>Search</div><ul><li><svg class="g " viewBox="0 0 20 20"><use href="#house"/></svg>Home</li><li><svg class="g " viewBox="0 0 20 20"><use href="#list"/></svg>New</li><li><svg class="g " viewBox="0 0 20 20"><use href="#radio"/></svg>Radio</li><li class="cap">Library</li><li><svg class="g " viewBox="0 0 20 20"><use href="#list"/></svg>Recently Added</li><li><svg class="g " viewBox="0 0 20 20"><use href="#note"/></svg>Artists</li><li class="on"><svg class="g " viewBox="0 0 20 20"><use href="#doc"/></svg>Albums</li><li><svg class="g " viewBox="0 0 20 20"><use href="#note"/></svg>Songs</li></ul></div>
+              <div class="shelf"><h3>Albums</h3><div class="albums">
+                <div><i class="art one"></i><b>Low Tide</b><span>The Harbour Lights</span></div><div><i class="art two"></i><b>Paper Moons</b><span>Odette Vale</span></div><div><i class="art three"></i><b>Second Floor</b><span>Night Bus Trio</span></div>
+                <div><i class="art four"></i><b>Greenhouse</b><span>Fern &amp; Co</span></div><div><i class="art five"></i><b>Long Exposure</b><span>Halide</span></div><div><i class="art six"></i><b>Sundial</b><span>Marlow Gray</span></div></div>
+                <div class="player"><svg class="controls" viewBox="0 0 90 20"><path d="M20 4v12L11 10zM11 4v12L2 10zM39 3h4v14h-4zM47 3h4v14h-4zM70 4v12l9-6zM79 4v12l9-6z"/></svg><i class="art one"></i><p><b>Slack Water</b>The Harbour Lights</p><i class="track"></i></div></div>
             </article>
+
             <article class="window notes" data-app="Notes">
-              <div class="title"><i></i></div>
-              <ul><li class="on"><b>Weekend trip</b>Passport, charger</li><li><b>Book list</b>The Overstory</li><li><b>Paint colours</b>Hallway, two coats</li></ul>
-              <div class="sheet"><h3>Weekend trip</h3><p>Passport</p><p>Phone charger</p><p>Good walking shoes</p><p>Something to read on the train</p><p>Return the spare key</p></div>
+              <div class="side"><i class="lights"></i><ul><li class="cap">iCloud</li><li><svg class="g " viewBox="0 0 20 20"><use href="#folder"/></svg>All iCloud<i>14</i></li><li class="on"><svg class="g " viewBox="0 0 20 20"><use href="#folder"/></svg>Notes<i>9</i></li><li><svg class="g " viewBox="0 0 20 20"><use href="#folder"/></svg>Recipes<i>5</i></li><li class="cap">Tags</li><li>#ideas</li></ul></div>
+              <div class="stack"><div class="bar"><b>Notes<small>9 notes</small></b></div><div class="when">Today</div><div class="noterow on"><b>Weekend trip</b><p><time>9:40 AM</time>Passport</p></div><div class="noterow"><b>Book list</b><p><time>8:02 AM</time>The Overstory</p></div><div class="when">Previous 7 Days</div><div class="noterow"><b>Paint colors</b><p><time>Sunday</time>Hallway, two coats</p></div><div class="noterow"><b>Sourdough</b><p><time>Saturday</time>Feed it at night</p></div></div>
+              <div class="sheet"><div class="bar"><span class="pill"><svg class="g " viewBox="0 0 20 20"><use href="#edit"/></svg></span><span class="pill">Aa<svg class="g " viewBox="0 0 20 20"><use href="#list"/></svg><svg class="g " viewBox="0 0 20 20"><use href="#doc"/></svg></span><span class="pill end"><svg class="g " viewBox="0 0 20 20"><use href="#share"/></svg><svg class="g " viewBox="0 0 20 20"><use href="#find"/></svg></span></div><time>December 22, 2026 at 9:40 AM</time><h3>Weekend trip</h3><p class="done">Passport</p><p class="done">Phone charger</p><p>Good walking shoes</p><p>Something to read on the train</p><p>Return the spare key</p></div>
             </article>
           </div>
 
-          <div class="ring" id="ring" aria-hidden="true"><span id="name"></span></div>
+          <div class="dock" id="dock"></div>
+          <div id="badges" aria-hidden="true"></div>
+          <div class="ring" id="ring" aria-hidden="true"></div><div class="tag" id="tag" aria-hidden="true"></div>
 
-          <div class="notch" id="notch" inert>
-            <input id="query" type="text" placeholder="Search apps" aria-label="Search the apps on this screen" autocomplete="off" autocapitalize="off" spellcheck="false" />
+          <div class="notch" id="notch" inert><div class="inside">
+            <input id="query" type="text" aria-label="Search the apps on this Mac" autocomplete="off" autocapitalize="off" spellcheck="false" />
             <ul id="results"></ul>
-          </div>
-        </div>
+          </div></div>
+        </div></div>
 
         <div class="keys">
           <button type="button" id="space"><kbd>⌘</kbd><kbd class="wide">space</kbd><span>Find an app</span></button>
@@ -100,9 +154,9 @@
 
       <dl class="facts">
         <div><dt>It stays out of the way</dt><dd>About 15 MB of memory after use, and no work at all until you press a key.</dd></div>
-        <div><dt>It learns one letter at a time</dt><dd>Type S and pick Spotify, and next time S finds Spotify first. Your searches aren’t saved.</dd></div>
+        <div><dt>It learns one letter at a time</dt><dd>Type S and pick Safari, and next time S finds Safari first. Your searches aren’t saved.</dd></div>
         <div><dt>It lives in the notch, or doesn’t</dt><dd>Press ⌘ and comma in the search bar to float it in the middle of the screen instead.</dd></div>
-        <div><dt>It keeps to itself</dt><dd>No account, no analytics and no network code. The source is public, so you can check.</dd></div>
+        <div><dt>It keeps to itself</dt><dd>No account, no analytics and no network code. The <a href="https://github.com/vrnrn/quitch">source is public</a>, so you can check.</dd></div>
       </dl>
 
       <section class="open" id="open">
@@ -121,8 +175,10 @@
     </main>
 
     <footer>
+      <svg class="logo" viewBox="0 0 1014.96 132" aria-hidden="true"><path d="M-6000 0 L270.96 0 L210.9 77 L278 132 L217 132 L187.11 107.5 L168 132 L-6000 132 ZM122.98 41 L83.98 91 L147.98 91 L186.98 41 ZM340.96 0 L392.96 0 L290 132 L238 132 ZM438.96 0 L490.96 0 L388 132 L336 132 ZM269.98 91 L419.98 91 L388 132 L238 132 ZM506.96 0 L558.96 0 L456 132 L404 132 ZM574.96 0 L714.96 0 L682.98 41 L542.98 41 ZM618.96 0 L670.96 0 L568 132 L516 132 ZM730.96 0 L782.96 0 L680 132 L628 132 ZM730.96 0 L854.96 0 L822.98 41 L698.98 41 ZM659.98 91 L783.98 91 L752 132 L628 132 ZM870.96 0 L922.96 0 L820 132 L768 132 ZM962.96 0 L1014.96 0 L912 132 L860 132 ZM835.47 45.5 L979.47 45.5 L947.49 86.5 L803.49 86.5 Z"/></svg>
       <a class="download" href="https://github.com/vrnrn/quitch/releases/latest/download/Quitch.dmg">Download for Mac</a>
-      <p>Free and open source. Made by <a href="https://vrnrn.com">vrnrn.com</a></p>
+      <p><a href="https://github.com/vrnrn/quitch">Source on GitHub</a><br />Made by <a href="https://vrnrn.com">vrnrn.com</a></p>
+      <small>The Mac above is a drawing with made-up people and plans. App names and icons belong to their owners. Quitch isn’t affiliated with Apple.</small>
     </footer>
   </body>
 </html>
